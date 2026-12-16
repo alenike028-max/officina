@@ -113,6 +113,12 @@ Crea nella cartella principale del progetto un file `.env` con:
 DB_PASSWORD=la-tua-password
 ```
 
+Se PostgreSQL non è sulla porta predefinita 5432, aggiungi anche la porta:
+
+```
+DB_PORT=5433
+```
+
 Il file `.env` è escluso da Git: la password non finisce nel repository. Il resto della configurazione è in `src/main/resources/application.properties`.
 
 ### 3. Avvio
