@@ -6,6 +6,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 
 import it.fina.officina.persistence.Ingresso;
+import it.fina.officina.service.ExportExcelService;
 import it.fina.officina.service.OfficinaService;
 import it.fina.officina.web.model.CambioStatoRequest;
 import it.fina.officina.web.model.IngressoResponse;
@@ -30,8 +31,13 @@ import jakarta.ws.rs.core.Response;
 @Consumes(MediaType.APPLICATION_JSON)
 public class IngressoResource {
 
+    private static final String TIPO_EXCEL = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
     @Inject
     OfficinaService officinaService;
+
+    @Inject
+    ExportExcelService exportExcelService;
 
     /**
      * Veicoli presenti adesso in officina (non ancora ritirati).
@@ -71,6 +77,20 @@ public class IngressoResource {
     public IngressoResponse cambiaStato(@PathParam("id") Long id,
             @NotNull(message = "Il corpo della richiesta è obbligatorio") @Valid CambioStatoRequest richiesta) {
         return IngressoResponse.da(officinaService.cambiaStato(id, richiesta.stato));
+    }
+
+    /**
+     * File Excel con i veicoli presenti oggi in officina.
+     */
+    @GET
+    @Path("/presenti-oggi/excel")
+    @Produces(TIPO_EXCEL)
+    public Response excelPresentiOggi() {
+        byte[] file = exportExcelService.creaExcelPresentiOggi();
+        String nomeFile = "veicoli-presenti-" + LocalDate.now() + ".xlsx";
+        return Response.ok(file)
+                .header("Content-Disposition", "attachment; filename=\"" + nomeFile + "\"")
+                .build();
     }
 
     private LocalDate leggiData(String data) {
