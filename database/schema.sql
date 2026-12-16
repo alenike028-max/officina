@@ -28,6 +28,8 @@ CREATE TABLE ingresso (
     data_inizio_lavorazione  TIMESTAMP,
     data_fine_lavorazione    TIMESTAMP,
     data_ritiro              TIMESTAMP,
+    -- lavori eseguiti sul veicolo durante questo ingresso
+    note                     VARCHAR(1000),
 
     -- solo gli stati previsti
     CONSTRAINT ck_ingresso_stato CHECK (
