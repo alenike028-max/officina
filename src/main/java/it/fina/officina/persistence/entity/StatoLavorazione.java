@@ -1,4 +1,4 @@
-package it.fina.officina.persistence;
+package it.fina.officina.persistence.entity;
 
 /**
  * Stati di lavorazione di un veicolo in officina, nell'ordine in cui si susseguono.

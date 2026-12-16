@@ -1,10 +1,13 @@
-package it.fina.officina.persistence;
+package it.fina.officina.persistence.repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
+import it.fina.officina.persistence.entity.Ingresso;
+import it.fina.officina.persistence.entity.StatoLavorazione;
+import it.fina.officina.persistence.entity.Veicolo;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped

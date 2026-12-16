@@ -33,7 +33,9 @@ officina/
 │   └── dati-esempio.sql      dati di prova (facoltativo)
 └── src/main/
     ├── java/it/fina/officina/
-    │   ├── persistence/      entity, enum degli stati e repository
+    │   ├── persistence/
+    │   │   ├── entity/       entity JPA ed enum degli stati
+    │   │   └── repository/   repository Panache con le query
     │   ├── service/          logica dell'applicazione ed export Excel
     │   └── web/              resource REST, pagine Qute e gestione errori
     │       └── model/        DTO di richiesta e risposta

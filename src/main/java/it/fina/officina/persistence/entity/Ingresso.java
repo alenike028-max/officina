@@ -1,4 +1,4 @@
-package it.fina.officina.persistence;
+package it.fina.officina.persistence.entity;
 
 import java.time.LocalDateTime;
 

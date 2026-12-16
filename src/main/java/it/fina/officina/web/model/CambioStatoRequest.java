@@ -1,6 +1,6 @@
 package it.fina.officina.web.model;
 
-import it.fina.officina.persistence.StatoLavorazione;
+import it.fina.officina.persistence.entity.StatoLavorazione;
 import jakarta.validation.constraints.NotNull;
 
 public class CambioStatoRequest {

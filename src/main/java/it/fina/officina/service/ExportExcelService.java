@@ -15,8 +15,8 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
-import it.fina.officina.persistence.Ingresso;
-import it.fina.officina.persistence.Proprietario;
+import it.fina.officina.persistence.entity.Ingresso;
+import it.fina.officina.persistence.entity.Proprietario;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 

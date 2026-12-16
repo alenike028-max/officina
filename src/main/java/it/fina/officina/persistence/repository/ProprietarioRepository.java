@@ -1,8 +1,9 @@
-package it.fina.officina.persistence;
+package it.fina.officina.persistence.repository;
 
 import java.util.Optional;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
+import it.fina.officina.persistence.entity.Proprietario;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped

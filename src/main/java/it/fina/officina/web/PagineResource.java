@@ -11,7 +11,7 @@ import org.jboss.resteasy.reactive.RestForm;
 
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
-import it.fina.officina.persistence.StatoLavorazione;
+import it.fina.officina.persistence.entity.StatoLavorazione;
 import it.fina.officina.service.OfficinaService;
 import it.fina.officina.service.OperazioneNonConsentitaException;
 import it.fina.officina.service.RisorsaNonTrovataException;

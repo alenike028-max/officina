@@ -3,8 +3,8 @@ package it.fina.officina.web.model;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import it.fina.officina.persistence.Ingresso;
-import it.fina.officina.persistence.StatoLavorazione;
+import it.fina.officina.persistence.entity.Ingresso;
+import it.fina.officina.persistence.entity.StatoLavorazione;
 
 /**
  * Dati di un ingresso come li restituiscono le API e come li mostrano le pagine.

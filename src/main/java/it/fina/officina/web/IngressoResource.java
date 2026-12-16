@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 
-import it.fina.officina.persistence.Ingresso;
+import it.fina.officina.persistence.entity.Ingresso;
 import it.fina.officina.service.ExportExcelService;
 import it.fina.officina.service.OfficinaService;
 import it.fina.officina.web.model.CambioStatoRequest;

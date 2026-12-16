@@ -1,6 +1,6 @@
 package it.fina.officina.web.model;
 
-import it.fina.officina.persistence.Proprietario;
+import it.fina.officina.persistence.entity.Proprietario;
 
 public record ProprietarioResponse(String nome, String cognome, String telefono, String email) {
 
