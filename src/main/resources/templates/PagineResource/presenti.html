@@ -26,6 +26,7 @@
         <th>Stato</th>
         <th>Inizio lavorazione</th>
         <th>Fine lavorazione</th>
+        <th>Note</th>
         <th></th>
     </tr>
     </thead>
@@ -39,6 +40,12 @@
         <td><span class="stato stato-{i.stato}">{i.stato.etichetta}</span></td>
         <td>{fmt:data(i.dataInizioLavorazione)}</td>
         <td>{fmt:data(i.dataFineLavorazione)}</td>
+        <td>
+            <form method="post" action="/ingressi/{i.id}/note" class="form-note">
+                <textarea name="note" rows="2" maxlength="1000" placeholder="Lavori eseguiti...">{i.note ?: ''}</textarea>
+                <button type="submit">Salva note</button>
+            </form>
+        </td>
         <td>
             {#if i.prossimoStato}
             <form method="post" action="/ingressi/{i.id}/stato">

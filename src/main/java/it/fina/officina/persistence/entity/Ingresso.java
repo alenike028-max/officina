@@ -45,6 +45,10 @@ public class Ingresso {
     @Column(name = "data_ritiro")
     private LocalDateTime dataRitiro;
 
+    // lavori eseguiti sul veicolo durante questo ingresso
+    @Column(length = 1000)
+    private String note;
+
     public Long getId() {
         return id;
     }
@@ -95,5 +99,13 @@ public class Ingresso {
 
     public void setDataRitiro(LocalDateTime dataRitiro) {
         this.dataRitiro = dataRitiro;
+    }
+
+    public String getNote() {
+        return note;
+    }
+
+    public void setNote(String note) {
+        this.note = note;
     }
 }

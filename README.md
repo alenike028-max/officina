@@ -11,6 +11,7 @@ Progetto didattico del corso Full Stack Developer.
 - **Cambio di stato** con aggiornamento automatico delle date collegate
 - **Storico** di un veicolo cercando per targa
 - Veicoli **presenti in una data** specifica
+- **Note** sui lavori eseguiti per ogni ingresso, modificabili in qualsiasi momento
 - **Export Excel** (.xlsx) dei veicoli presenti oggi
 - Tutti i dati sono salvati su **PostgreSQL**
 
@@ -30,6 +31,7 @@ Progetto didattico del corso Full Stack Developer.
 officina/
 ├── database/
 │   ├── schema.sql            creazione delle tabelle
+│   ├── aggiorna-note.sql     aggiunge la colonna note a un database già creato
 │   └── dati-esempio.sql      dati di prova (facoltativo)
 └── src/main/
     ├── java/it/fina/officina/
@@ -55,9 +57,9 @@ proprietario 1 ──── N veicolo 1 ──── N ingresso
 
 - **proprietario**: nome, cognome, telefono, email (facoltativa)
 - **veicolo**: targa (unica) e proprietario attuale
-- **ingresso**: ogni volta che un veicolo entra in officina, con stato e date
+- **ingresso**: ogni volta che un veicolo entra in officina, con stato, date e note sui lavori eseguiti
 
-Il veicolo è separato dai suoi ingressi: così un nuovo ingresso non cancella quelli precedenti e lo storico è semplicemente l'elenco degli ingressi di una targa.
+Il veicolo è separato dai suoi ingressi: così un nuovo ingresso non cancella quelli precedenti e lo storico è semplicemente l'elenco degli ingressi di una targa. Anche le note stanno sull'ingresso e non sul veicolo, perché ogni volta il lavoro è diverso: nello storico si vede cosa è stato fatto a ogni visita.
 
 ### Stati e date
 
@@ -102,7 +104,7 @@ CREATE DATABASE officina OWNER officina_app;
 
 Poi crea una nuova connessione con l'utente `officina_app` sul database `officina` e da lì esegui:
 
-1. `database/schema.sql` per creare le tabelle
+1. `database/schema.sql` per creare le tabelle (se il database era stato creato prima dell'aggiunta delle note, basta eseguire `database/aggiorna-note.sql`)
 2. `database/dati-esempio.sql` se vuoi qualche dato di prova
 
 Le tabelle vanno create con `officina_app`, così l'applicazione ne è proprietaria e ha i permessi per scriverci.
@@ -143,8 +145,8 @@ All'avvio Hibernate controlla che le tabelle corrispondano alle entity (`validat
 
 | Pagina | Cosa fa |
 |---|---|
-| `/` | veicoli presenti adesso, con il pulsante per passare allo stato successivo e l'export Excel |
-| `/nuovo` | registrazione di un nuovo ingresso |
+| `/` | veicoli presenti adesso, con le note modificabili, il pulsante per passare allo stato successivo e l'export Excel |
+| `/nuovo` | registrazione di un nuovo ingresso, con note facoltative |
 | `/storico` | storico di un veicolo per targa |
 | `/data` | veicoli presenti in un giorno scelto |
 
@@ -159,6 +161,7 @@ Tutte le API rispondono in JSON (tranne l'export Excel).
 | GET | `/api/ingressi/{id}` | dettaglio di un ingresso | 200, 404 |
 | POST | `/api/ingressi` | registra un ingresso | 201, 400, 409 |
 | PATCH | `/api/ingressi/{id}/stato` | passa allo stato successivo | 200, 400, 404, 409 |
+| PUT | `/api/ingressi/{id}/note` | sostituisce le note sui lavori eseguiti | 200, 400, 404 |
 | GET | `/api/veicoli/{targa}/storico` | storico di un veicolo | 200, 404 |
 | GET | `/api/ingressi/presenti-oggi/excel` | file Excel dei presenti oggi | 200 |
 
@@ -193,7 +196,8 @@ Content-Type: application/json
   "nome": "Anna",
   "cognome": "Neri",
   "telefono": "3201112233",
-  "email": "anna.neri@email.it"
+  "email": "anna.neri@email.it",
+  "note": "Controllo freni, rumore in frenata"
 }
 ```
 
@@ -209,7 +213,8 @@ Risposta `201 Created`:
   "dataIngresso": "2026-12-16T11:30:00",
   "dataInizioLavorazione": null,
   "dataFineLavorazione": null,
-  "dataRitiro": null
+  "dataRitiro": null,
+  "note": "Controllo freni, rumore in frenata"
 }
 ```
 
@@ -223,6 +228,17 @@ Content-Type: application/json
 ```
 
 Valori possibili di `stato`: `ARRIVATO`, `ACCETTATO`, `IN_LAVORAZIONE`, `PRONTO`, `RITIRATO`.
+
+Aggiornare le note sui lavori:
+
+```http
+PUT /api/ingressi/5/note
+Content-Type: application/json
+
+{ "note": "Sostituite pastiglie freni anteriori" }
+```
+
+Le note sono facoltative (massimo 1000 caratteri). Inviando note vuote quelle presenti vengono cancellate.
 
 Da PowerShell si possono provare con `curl.exe`, per esempio:
 
@@ -257,6 +273,8 @@ Casi da provare dopo aver caricato `dati-esempio.sql`:
 | Storico di una targa inesistente | 404 |
 | Presenti in `2026-11-04` | compare `AB123CD` (ingresso del 3 novembre, ritirato il 5) |
 | Data `16-12-2026` o mancante | 400 |
+| Salvataggio delle note su un ingresso | 200, le note compaiono nella pagina, nello storico e nell'Excel |
+| Note più lunghe di 1000 caratteri | 400 |
 | Export Excel | si scarica `veicoli-presenti-AAAA-MM-GG.xlsx` con i veicoli di oggi |
 
 ## Possibili estensioni

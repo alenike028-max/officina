@@ -31,4 +31,7 @@ public class NuovoIngressoRequest {
     @Email(message = "L'email non è valida")
     @Size(max = 255, message = "L'email può avere al massimo 255 caratteri")
     public String email;
+
+    @Size(max = 1000, message = "Le note possono avere al massimo 1000 caratteri")
+    public String note;
 }

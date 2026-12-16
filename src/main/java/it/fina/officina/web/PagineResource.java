@@ -16,6 +16,7 @@ import it.fina.officina.service.OfficinaService;
 import it.fina.officina.service.OperazioneNonConsentitaException;
 import it.fina.officina.service.RisorsaNonTrovataException;
 import it.fina.officina.web.model.IngressoResponse;
+import it.fina.officina.web.model.NoteRequest;
 import it.fina.officina.web.model.NuovoIngressoRequest;
 import jakarta.inject.Inject;
 import jakarta.validation.ConstraintViolation;
@@ -63,6 +64,8 @@ public class PagineResource {
             messaggio = "Ingresso registrato correttamente.";
         } else if ("stato".equals(esito)) {
             messaggio = "Stato aggiornato.";
+        } else if ("note".equals(esito)) {
+            messaggio = "Note salvate.";
         }
         return Templates.presenti(listaPresenti(), messaggio, null);
     }
@@ -88,6 +91,26 @@ public class PagineResource {
         }
     }
 
+    @POST
+    @Path("ingressi/{id}/note")
+    @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+    public Response aggiornaNote(@PathParam("id") Long id, @RestForm String note) {
+        NoteRequest dati = new NoteRequest();
+        dati.note = note;
+        Set<ConstraintViolation<NoteRequest>> violazioni = validator.validate(dati);
+        if (!violazioni.isEmpty()) {
+            return paginaConErrore(Response.Status.BAD_REQUEST,
+                    Templates.presenti(listaPresenti(), null, violazioni.iterator().next().getMessage()));
+        }
+        try {
+            officinaService.aggiornaNote(id, dati.note);
+            return Response.seeOther(URI.create("/?esito=note")).build();
+        } catch (RisorsaNonTrovataException e) {
+            return paginaConErrore(Response.Status.NOT_FOUND,
+                    Templates.presenti(listaPresenti(), null, e.getMessage()));
+        }
+    }
+
     @GET
     @Path("nuovo")
     public TemplateInstance nuovo() {
@@ -98,13 +121,14 @@ public class PagineResource {
     @Path("nuovo")
     @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
     public Response registra(@RestForm String targa, @RestForm String nome, @RestForm String cognome,
-            @RestForm String telefono, @RestForm String email) {
+            @RestForm String telefono, @RestForm String email, @RestForm String note) {
         NuovoIngressoRequest dati = new NuovoIngressoRequest();
         dati.targa = targa;
         dati.nome = nome;
         dati.cognome = cognome;
         dati.telefono = telefono;
         dati.email = email;
+        dati.note = note;
 
         // stessa validazione dell'API, ma gli errori li mostro nella pagina
         List<String> errori = new ArrayList<>();
@@ -117,7 +141,8 @@ public class PagineResource {
         }
 
         try {
-            officinaService.registraIngresso(dati.targa, dati.nome, dati.cognome, dati.telefono, dati.email);
+            officinaService.registraIngresso(dati.targa, dati.nome, dati.cognome, dati.telefono, dati.email,
+                    dati.note);
             return Response.seeOther(URI.create("/?esito=registrato")).build();
         } catch (OperazioneNonConsentitaException e) {
             return paginaConErrore(Response.Status.CONFLICT, Templates.nuovo(dati, List.of(e.getMessage())));

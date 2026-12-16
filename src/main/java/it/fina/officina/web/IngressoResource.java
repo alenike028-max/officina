@@ -10,6 +10,7 @@ import it.fina.officina.service.ExportExcelService;
 import it.fina.officina.service.OfficinaService;
 import it.fina.officina.web.model.CambioStatoRequest;
 import it.fina.officina.web.model.IngressoResponse;
+import it.fina.officina.web.model.NoteRequest;
 import it.fina.officina.web.model.NuovoIngressoRequest;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
@@ -19,6 +20,7 @@ import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.PATCH;
 import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
@@ -66,7 +68,8 @@ public class IngressoResource {
     @POST
     public Response registra(@NotNull(message = "Il corpo della richiesta è obbligatorio") @Valid NuovoIngressoRequest richiesta) {
         Ingresso ingresso = officinaService.registraIngresso(
-                richiesta.targa, richiesta.nome, richiesta.cognome, richiesta.telefono, richiesta.email);
+                richiesta.targa, richiesta.nome, richiesta.cognome, richiesta.telefono, richiesta.email,
+                richiesta.note);
         return Response.created(URI.create("/api/ingressi/" + ingresso.getId()))
                 .entity(IngressoResponse.da(ingresso))
                 .build();
@@ -77,6 +80,16 @@ public class IngressoResource {
     public IngressoResponse cambiaStato(@PathParam("id") Long id,
             @NotNull(message = "Il corpo della richiesta è obbligatorio") @Valid CambioStatoRequest richiesta) {
         return IngressoResponse.da(officinaService.cambiaStato(id, richiesta.stato));
+    }
+
+    /**
+     * Sostituisce le note sui lavori eseguiti. Con note vuote le cancella.
+     */
+    @PUT
+    @Path("/{id}/note")
+    public IngressoResponse aggiornaNote(@PathParam("id") Long id,
+            @NotNull(message = "Il corpo della richiesta è obbligatorio") @Valid NoteRequest richiesta) {
+        return IngressoResponse.da(officinaService.aggiornaNote(id, richiesta.note));
     }
 
     /**

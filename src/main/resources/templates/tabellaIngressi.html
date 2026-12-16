@@ -10,6 +10,7 @@
         <th>Inizio lavorazione</th>
         <th>Fine lavorazione</th>
         <th>Ritiro</th>
+        <th>Note</th>
     </tr>
     </thead>
     <tbody>
@@ -23,6 +24,7 @@
         <td>{fmt:data(i.dataInizioLavorazione)}</td>
         <td>{fmt:data(i.dataFineLavorazione)}</td>
         <td>{fmt:data(i.dataRitiro)}</td>
+        <td class="note">{i.note ?: '-'}</td>
     </tr>
     {/for}
     </tbody>

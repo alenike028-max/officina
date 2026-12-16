@@ -30,7 +30,7 @@ public class ExportExcelService {
 
     private static final String[] INTESTAZIONI = {
         "Targa", "Proprietario", "Telefono", "Email", "Stato",
-        "Ingresso", "Inizio lavorazione", "Fine lavorazione", "Ritiro"
+        "Ingresso", "Inizio lavorazione", "Fine lavorazione", "Ritiro", "Note"
     };
 
     @Inject
@@ -58,6 +58,7 @@ public class ExportExcelService {
                 riga.createCell(6).setCellValue(formatta(ingresso.getDataInizioLavorazione()));
                 riga.createCell(7).setCellValue(formatta(ingresso.getDataFineLavorazione()));
                 riga.createCell(8).setCellValue(formatta(ingresso.getDataRitiro()));
+                riga.createCell(9).setCellValue(ingresso.getNote() == null ? "" : ingresso.getNote());
                 numeroRiga++;
             }
 

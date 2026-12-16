@@ -58,7 +58,8 @@ public class OfficinaService {
      * Se la targa è nuova crea il veicolo, se il proprietario non esiste lo crea.
      */
     @Transactional
-    public Ingresso registraIngresso(String targa, String nome, String cognome, String telefono, String email) {
+    public Ingresso registraIngresso(String targa, String nome, String cognome, String telefono, String email,
+            String note) {
         String targaPulita = normalizzaTarga(targa);
         Proprietario proprietario = trovaOCreaProprietario(nome.trim(), cognome.trim(), telefono.trim(), email);
 
@@ -81,6 +82,7 @@ public class OfficinaService {
         ingresso.setVeicolo(veicolo);
         ingresso.setStato(StatoLavorazione.ARRIVATO);
         ingresso.setDataIngresso(LocalDateTime.now());
+        ingresso.setNote(pulisciNote(note));
         ingressoRepository.persist(ingresso);
         return ingresso;
     }
@@ -116,6 +118,16 @@ public class OfficinaService {
     }
 
     /**
+     * Sostituisce le note di un ingresso. Note vuote cancellano quelle presenti.
+     */
+    @Transactional
+    public Ingresso aggiornaNote(Long idIngresso, String note) {
+        Ingresso ingresso = trovaIngresso(idIngresso);
+        ingresso.setNote(pulisciNote(note));
+        return ingresso;
+    }
+
+    /**
      * Toglie spazi e trattini e mette in maiuscolo: "ab 123 cd" diventa "AB123CD".
      */
     public static String normalizzaTarga(String targa) {
@@ -123,6 +135,13 @@ public class OfficinaService {
             return "";
         }
         return targa.replace(" ", "").replace("-", "").toUpperCase();
+    }
+
+    private String pulisciNote(String note) {
+        if (note == null || note.isBlank()) {
+            return null;
+        }
+        return note.trim();
     }
 
     private Proprietario trovaOCreaProprietario(String nome, String cognome, String telefono, String email) {

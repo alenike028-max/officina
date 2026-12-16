@@ -113,3 +113,23 @@ button, .bottone {
 button:hover, .bottone:hover {
     background-color: #1a252f;
 }
+
+textarea {
+    padding: 6px;
+    font-size: 14px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.form-note {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+}
+
+.form-note textarea {
+    min-width: 180px;
+}
+
+td.note {
+    white-space: pre-line;
+}

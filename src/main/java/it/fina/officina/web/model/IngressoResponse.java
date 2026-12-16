@@ -19,7 +19,8 @@ public record IngressoResponse(
         LocalDateTime dataIngresso,
         LocalDateTime dataInizioLavorazione,
         LocalDateTime dataFineLavorazione,
-        LocalDateTime dataRitiro) {
+        LocalDateTime dataRitiro,
+        String note) {
 
     public static IngressoResponse da(Ingresso ingresso) {
         return new IngressoResponse(
@@ -31,7 +32,8 @@ public record IngressoResponse(
                 ingresso.getDataIngresso(),
                 ingresso.getDataInizioLavorazione(),
                 ingresso.getDataFineLavorazione(),
-                ingresso.getDataRitiro());
+                ingresso.getDataRitiro(),
+                ingresso.getNote());
     }
 
     public static List<IngressoResponse> daLista(List<Ingresso> ingressi) {
