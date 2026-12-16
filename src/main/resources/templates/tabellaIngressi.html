@@ -1,0 +1,29 @@
+{! Tabella riutilizzata da storico e presenti in una data. Riceve la lista "ingressi". !}
+<table>
+    <thead>
+    <tr>
+        <th>Targa</th>
+        <th>Proprietario</th>
+        <th>Telefono</th>
+        <th>Stato</th>
+        <th>Ingresso</th>
+        <th>Inizio lavorazione</th>
+        <th>Fine lavorazione</th>
+        <th>Ritiro</th>
+    </tr>
+    </thead>
+    <tbody>
+    {#for i in ingressi}
+    <tr>
+        <td>{i.targa}</td>
+        <td>{i.proprietario.nome} {i.proprietario.cognome}</td>
+        <td>{i.proprietario.telefono}</td>
+        <td><span class="stato stato-{i.stato}">{i.stato.etichetta}</span></td>
+        <td>{fmt:data(i.dataIngresso)}</td>
+        <td>{fmt:data(i.dataInizioLavorazione)}</td>
+        <td>{fmt:data(i.dataFineLavorazione)}</td>
+        <td>{fmt:data(i.dataRitiro)}</td>
+    </tr>
+    {/for}
+    </tbody>
+</table>

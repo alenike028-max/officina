@@ -1,0 +1,115 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #222;
+}
+
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px 30px;
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+    font-size: 24px;
+}
+
+nav a {
+    color: white;
+    margin-right: 20px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    padding: 20px 30px;
+}
+
+.intestazione-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #e9ecef;
+}
+
+.stato {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.stato-ARRIVATO { background-color: #fde2e2; }
+.stato-ACCETTATO { background-color: #fff3cd; }
+.stato-IN_LAVORAZIONE { background-color: #d1ecf1; }
+.stato-PRONTO { background-color: #d4edda; }
+.stato-RITIRATO { background-color: #e2e3e5; }
+
+.avviso {
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.successo {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.errore {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.modulo {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+}
+
+.modulo label {
+    margin-top: 10px;
+}
+
+input {
+    padding: 6px;
+    font-size: 15px;
+}
+
+button, .bottone {
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.modulo button {
+    margin-top: 15px;
+}
+
+button:hover, .bottone:hover {
+    background-color: #1a252f;
+}

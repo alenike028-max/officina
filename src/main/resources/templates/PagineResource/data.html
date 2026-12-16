@@ -1,0 +1,24 @@
+{#include base}
+{#titolo}Presenti in una data{/titolo}
+
+<h2>Veicoli presenti in una data</h2>
+
+<form method="get" action="/data" class="ricerca">
+    <label for="giorno">Giorno</label>
+    <input type="date" id="giorno" name="giorno" value="{giorno}" required>
+    <button type="submit">Cerca</button>
+</form>
+
+{#if errore}
+<p class="avviso errore">{errore}</p>
+{/if}
+
+{#if giorno && !errore}
+    {#if ingressi.isEmpty}
+    <p>Nessun veicolo era presente in officina in quel giorno.</p>
+    {#else}
+    <p>Veicoli presenti: {ingressi.size}</p>
+    {#include tabellaIngressi /}
+    {/if}
+{/if}
+{/include}
